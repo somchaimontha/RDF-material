@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  Phase A step 2: once https://material.rdf.or.th/ is verified working, copy
+  this file over the repo-root index.html (GitHub Pages). Already-printed QR
+  labels point at somchaimontha.github.io/RDF-material/?action=viewItem&id=...
+  — this forwards them, query string and hash included, to the new host.
+-->
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ย้ายไปที่ material.rdf.or.th</title>
+  <meta name="robots" content="noindex">
+  <script>
+    location.replace('https://material.rdf.or.th/' + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://material.rdf.or.th/"></noscript>
+  <style>
+    body { font-family: 'Leelawadee UI', Tahoma, sans-serif; background: #f8fafc; color: #1e2a28;
+           display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; padding: 16px; text-align: center; }
+    a { color: #0f766e; }
+  </style>
+</head>
+<body>
+  <p>ระบบครุภัณฑ์ย้ายไปที่ <a id="go" href="https://material.rdf.or.th/">material.rdf.or.th</a> แล้ว กำลังพาไป...</p>
+  <script>
+    document.getElementById('go').href = 'https://material.rdf.or.th/' + location.search + location.hash;
+  </script>
+</body>
+</html>
