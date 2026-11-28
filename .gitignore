@@ -8,3 +8,8 @@ appsscript.json
 # Local notes file containing admin temp password + a stale GitHub PAT — must
 # never leak to a public GitHub Pages repo.
 V.3*.txt
+
+# PHP backend: secrets + runtime data written on the server by install.php
+config/
+storage/uploads/*
+!storage/uploads/.gitkeep

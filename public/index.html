@@ -1450,7 +1450,7 @@
         </div>
         <div class="border-t pt-3">
           <h4 class="font-semibold text-sm mb-2">แจ้งเตือนของเกินกำหนดคืน</h4>
-          <p class="text-xs text-gray-500 mb-2">ส่งอีเมลสรุปรายการเกินกำหนดคืนให้ admin ทุกคนที่ผูกอีเมลไว้ — กดปุ่มนี้เพื่อส่งทันที หรือให้ทำงานอัตโนมัติทุกวัน ตั้งค่า 1 ครั้งที่ Apps Script editor → ไอคอนนาฬิกา (Triggers) → Add Trigger → เลือกฟังก์ชัน <code>checkOverdueAndNotify</code> → Time-driven → Day timer</p>
+          <p class="text-xs text-gray-500 mb-2">ส่งอีเมลสรุปรายการเกินกำหนดคืนให้ admin ทุกคนที่ผูกอีเมลไว้ — กดปุ่มนี้เพื่อส่งทันที หรือให้ทำงานอัตโนมัติทุกวัน ตั้งค่า 1 ครั้งที่ Plesk → Scheduled Tasks → Run a PHP script → <code>httpdocs/app/cron/overdue.php</code> → ทุกวัน</p>
           <button onclick="sendOverdueNotifyNow()" class="btn btn-gold btn-block">ส่งแจ้งเตือนตอนนี้</button>
         </div>
       </div>
@@ -1774,10 +1774,9 @@
   <div id="printArea"></div>
 
   <script>
-    // Apps Script Web App URL (JSON API only — this project no longer serves
-    // HTML). Update this after every "New deployment"; stays the same across
-    // "New version" on an existing deployment.
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyA3zaw2rJjKLA5LYo8voXp_LmYZjJTfWPggsQU54IfDvo2t1U7rojMOfw_o7zZ4j-v/exec';
+    // PHP + MySQL backend on this same host (public/api/index.php) — replaced
+    // the Apps Script Web App; same {fn, payload} -> {success, data} contract.
+    const API_URL = new URL('api/index.php', window.location.href.split(/[?#]/)[0]).href;
 
     // This page is now static (hosted on GitHub Pages), so action/id come
     // from the URL itself instead of server-side templating.
@@ -2598,8 +2597,8 @@
       } catch (parseErr) {
         if (_attempt < 3) { await sleep(400 * _attempt); return callApi(fn, payload, isRead, _attempt + 1); }
         reportClientError(fn, 'non-JSON response after retries (likely Apps Script anonymous-redirect flakiness)');
-        setDbStatus('error', 'เซิร์ฟเวอร์ตอบกลับผิดปกติ (Apps Script)');
-        throw new Error('เซิร์ฟเวอร์ขัดข้องชั่วคราว (Apps Script) ลองรีเฟรชหน้าเว็บอีกครั้ง');
+        setDbStatus('error', 'เซิร์ฟเวอร์ตอบกลับผิดปกติ');
+        throw new Error('เซิร์ฟเวอร์ขัดข้องชั่วคราว ลองรีเฟรชหน้าเว็บอีกครั้ง');
       }
 
       // Getting this far — a real, parseable JSON reply — proves the
@@ -2634,7 +2633,7 @@
         icon: dbStatus.state === 'ok' ? 'success' : (dbStatus.state === 'error' ? 'error' : 'info'),
         title: dbStatus.state === 'ok' ? 'เชื่อมต่อฐานข้อมูลปกติ' : (dbStatus.state === 'error' ? 'เชื่อมต่อฐานข้อมูลมีปัญหา' : 'ยังไม่มีข้อมูลการเชื่อมต่อ'),
         html: `ตรวจสอบล่าสุด: ${time}` + (dbStatus.lastError ? `<br><span class="text-sm text-gray-500">${dbStatus.lastError}</span>` : '') +
-          (dbStatus.state === 'error' ? '<br><br><span class="text-xs text-gray-400">Apps Script บางครั้งตอบช้า/ผิดพลาดชั่วคราว — ลองรีเฟรชหน้าเว็บอีกครั้ง</span>' : '')
+          (dbStatus.state === 'error' ? '<br><br><span class="text-xs text-gray-400">เซิร์ฟเวอร์ตอบช้า/ผิดพลาดชั่วคราว — ลองรีเฟรชหน้าเว็บอีกครั้ง</span>' : '')
       });
     }
 
